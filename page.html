@@ -480,7 +480,11 @@ function fitPhonetic(slide) {
     // 依舞台長寬比加寬，左右不留大片空白
     const W0 = narrow ? 520 : 980, sw = st.clientWidth * 0.96, sh = st.clientHeight * 0.94;
     w.style.width = W0 + 'px';
-    w.style.width = Math.max(W0, w.offsetHeight * sw / sh) + 'px';
+    for (let k = 0; k < 4; k++) {          // 加寬後高度會變，反覆逼近舞台長寬比
+        const want = Math.max(W0, w.offsetHeight * sw / sh);
+        if (Math.abs(want - w.offsetWidth) < 2) break;
+        w.style.width = want + 'px';
+    }
     const s = Math.min(sw / w.offsetWidth, sh / w.offsetHeight);
     w.style.transform = `scale(${s})`;
 }
@@ -646,6 +650,8 @@ document.addEventListener('keydown', (e) => {
 let rt;
 window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => fitSlide(document.getElementById(`slide${currentSlide}`)), 80); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitSlide(document.getElementById(`slide${currentSlide}`)));
+// 豆腐烏等字型分包延後載入：每次有字型載入完成就重算目前這頁（避免發音表、文字尺寸過時）
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { clearTimeout(rt); rt = setTimeout(() => fitSlide(document.getElementById(`slide${currentSlide}`)), 60); });
 
 createSlides();
 buildList();
