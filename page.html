@@ -227,33 +227,35 @@ body.is-cover .nav{border-top-color:transparent}
 }
 
 /* ── 發音對照表 ── */
-.ph{display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ph-wrap{width:980px;transform-origin:center center;display:flex;flex-direction:column;gap:18px}
-.ph-wrap h2{text-align:center;font-size:40px;font-weight:900;letter-spacing:.12em}
+/* 發音表：直接撐滿舞台（純 CSS，字級依舞台大小），放不下時 JS 只負責把字級往下調 */
+.ph{padding:clamp(6px,2.2cqh,26px) clamp(8px,2cqw,40px);overflow:hidden}
+.ph-wrap{width:100%;height:100%;display:flex;flex-direction:column;gap:clamp(4px,1.8cqh,20px);font-size:clamp(9px,min(3.9cqh,1.5cqw),44px)}
+.ph-wrap h2{flex:0 0 auto;text-align:center;font-size:1.9em;font-weight:900;letter-spacing:.12em;line-height:1.1}
 .ph-wrap h2 b{color:var(--yellow)}
-.phonetic-container-full{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.phonetic-section-full{background:var(--white);color:var(--black);border-radius:18px;padding:16px;position:relative;display:flex;flex-direction:column;align-items:flex-start}
-.phonetic-section-full table{flex:1 1 auto}
-.phonetic-section-full h3{display:inline-block;background:var(--black);color:var(--yellow);font-size:20px;font-weight:900;padding:6px 16px;border-radius:999px;margin-bottom:12px;letter-spacing:.1em}
-.phonetic-section-full table{width:100%;border-collapse:separate;border-spacing:0;font-size:20px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px var(--black)}
-.phonetic-section-full th,.phonetic-section-full td{padding:10px 6px;text-align:center;border-bottom:1px solid #ddd;border-right:1px solid #ddd}
+.phonetic-container-full{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:clamp(6px,1.6cqw,30px)}
+.phonetic-section-full{min-height:0;overflow:hidden;background:var(--white);color:var(--black);border-radius:clamp(10px,1.8cqh,20px);padding:.8em;display:flex;flex-direction:column;align-items:flex-start;gap:.6em}
+.phonetic-section-full h3{flex:0 0 auto;display:inline-block;background:var(--black);color:var(--yellow);font-size:.95em;font-weight:900;padding:.3em .8em;border-radius:999px;letter-spacing:.1em}
+.phonetic-section-full table{flex:1 1 auto;width:100%;border-collapse:separate;border-spacing:0;font-size:1em;border-radius:.5em;overflow:hidden;box-shadow:0 0 0 2px var(--black)}
+.phonetic-section-full th,.phonetic-section-full td{padding:.3em .3em;text-align:center;border-bottom:1px solid #ddd;border-right:1px solid #ddd;white-space:nowrap}
 .phonetic-section-full tr > *:last-child{border-right:0}
 .phonetic-section-full tr:last-child > *{border-bottom:0}
 .phonetic-section-full .header-row th{background:var(--black);color:var(--yellow);font-weight:900}
 .phonetic-section-full .category{background:var(--g2);font-weight:900}
-.phonetic-section-full .roman{font-weight:900;font-size:22px}
+.phonetic-section-full .roman{font-weight:900;font-size:1.1em}
 .phonetic-section-full .bopomofo{color:#555}
-.tone-grid-full .animal-row td{font-size:26px;font-weight:900;background:var(--yellow)}
-.tone-grid-full .roman-row td{font-weight:900;font-size:22px}
+.tone-grid-full .animal-row td{font-size:1.3em;font-weight:900;background:var(--yellow)}
+.tone-grid-full .roman-row td{font-weight:900;font-size:1.1em}
 .tone-grid-full .tone-row td{background:var(--g2);font-weight:700}
-.vowel-box-full{margin-top:14px;background:var(--g2);border-radius:12px;padding:12px}
-.vowel-box-full .vowel-title{font-weight:900;margin-bottom:8px;text-align:center}
-.vowel-content-full{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.vowel-content-full span{background:var(--white);border:2px solid var(--black);border-radius:10px;padding:4px 10px;font-size:18px;white-space:nowrap}
+.vowel-box-full{flex:0 0 auto;width:100%;background:var(--g2);border-radius:.6em;padding:.5em}
+.vowel-box-full .vowel-title{font-weight:900;margin-bottom:.4em;text-align:center;font-size:.85em}
+.vowel-content-full{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em}
+.vowel-content-full span{background:var(--white);border:2px solid var(--black);border-radius:.5em;padding:.15em .5em;font-size:.9em;white-space:nowrap}
 .vowel-content-full strong{font-weight:900;margin-right:.2em}
-.tone-note-full{margin-top:12px;text-align:center;font-size:18px;font-weight:700;background:var(--black);color:var(--yellow);border-radius:10px;padding:8px}
-.ph-wrap.narrow{width:520px}
-.ph-wrap.narrow .phonetic-container-full{grid-template-columns:1fr}
+.tone-note-full{flex:0 0 auto;width:100%;text-align:center;font-size:.9em;font-weight:700;background:var(--black);color:var(--yellow);border-radius:.5em;padding:.4em}
+@media (orientation:portrait){
+  .ph-wrap{font-size:clamp(9px,min(3.4cqw,1.6cqh),28px)}
+  .phonetic-container-full{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
+}
 
 /* ── 跳頁清單 ── */
 #list{position:fixed;inset:0;z-index:50;background:var(--black);display:flex;flex-direction:column;padding:clamp(12px,3vmin,36px);gap:clamp(10px,2vmin,20px)}
@@ -473,20 +475,12 @@ function fitText(el) {
 function fitPhonetic(slide) {
     const w = slide.querySelector('.ph-wrap');
     if (!w) return;
-    const st = document.getElementById('stage');
-    w.style.transform = 'none';
-    const narrow = st.clientWidth < st.clientHeight;
-    w.classList.toggle('narrow', narrow);
-    // 依舞台長寬比加寬，左右不留大片空白
-    const W0 = narrow ? 520 : 980, sw = st.clientWidth * 0.96, sh = st.clientHeight * 0.94;
-    w.style.width = W0 + 'px';
-    for (let k = 0; k < 4; k++) {          // 加寬後高度會變，反覆逼近舞台長寬比
-        const want = Math.max(W0, w.offsetHeight * sw / sh);
-        if (Math.abs(want - w.offsetWidth) < 2) break;
-        w.style.width = want + 'px';
-    }
-    const s = Math.min(sw / w.offsetWidth, sh / w.offsetHeight);
-    w.style.transform = `scale(${s})`;
+    // 版面本身已撐滿舞台；只有內容放不下時把字級往下調（不放大、不加寬，不受字型晚到影響）
+    w.style.fontSize = '';
+    const base = parseFloat(getComputedStyle(w).fontSize);
+    const over = () => w.scrollHeight > w.clientHeight + 1 || w.scrollWidth > w.clientWidth + 1 ||
+        [...w.querySelectorAll('.phonetic-section-full')].some(c => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1);
+    for (let k = 0.95; over() && k > 0.4; k -= 0.05) w.style.fontSize = (base * k) + 'px';
 }
 function fitSlide(slide) {
     if (!slide) return;
