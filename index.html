@@ -314,15 +314,17 @@ body.is-cover .nav{border-top-color:transparent}
 #thk .thk-x{flex:0 0 auto;width:clamp(34px,5.6vmin,46px);height:clamp(34px,5.6vmin,46px);border:2px solid #fff;border-radius:50%;background:transparent;color:#fff;font-size:clamp(18px,3vmin,26px);line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 #thk .thk-body{flex:1 1 auto;min-height:0;overflow:auto;background:#2A2A2A;border-radius:12px;display:flex;justify-content:center;align-items:flex-start;padding:clamp(8px,2vmin,24px)}
 #thk .thk-body img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.5);cursor:zoom-in;margin:auto}
-#thk .thk-body.multi{flex-direction:column;justify-content:flex-start;align-items:center;gap:clamp(8px,2vmin,24px)}
-#thk .thk-body.multi img{flex:0 0 auto;margin:0 auto}
-#thk .thk-body.multi img{aspect-ratio:210/297}
-#thk .thk-body.wide{padding:0 clamp(0px,1.2vw,24px)}
-#thk .thk-body.wide.zoom.zoom img{width:100%}   /* 講義預設滿版寬（老師 2026-12-16）；點圖縮成整頁 */
-#thk .thk-body.zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
+#thk .thk-body.thk-multi{flex-direction:column;justify-content:flex-start;align-items:center;gap:clamp(8px,2vmin,24px)}
+#thk .thk-body.thk-multi img{flex:0 0 auto;margin:0 auto}
+#thk .thk-body.thk-multi img{aspect-ratio:210/297}
+#thk .thk-body.thk-wide{padding:0 clamp(0px,1.2vw,24px)}
+#thk .thk-body.thk-wide.thk-zoom.thk-zoom img{width:100%}   /* 講義預設滿版寬（老師 2026-12-16）；點圖縮成整頁 */
+#thk .thk-body.thk-zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
+#thk .thk-bar,#thk .thk-note{flex:0 0 auto}   /* 大圖時不可被壓扁 */
 #thk .thk-note{color:#bbb;font-size:clamp(11px,1.8vmin,15px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:560px){#thk .thk-ttl{display:none}#thk .thk-tabs{flex:1 1 auto}#thk .thk-tab{padding:.35em .6em}#thk .thk-dl{padding:.45em .7em}}
 @media (max-width:480px){#thk .thk-bar,#thk .thk-tabs{gap:4px}#thk .thk-tab,#thk .thk-dl{font-size:12px}#thk .thk-tab{padding:.35em .45em;border-width:1.5px}#thk .thk-dl{padding:.45em .6em;margin-left:auto}#thk .thk-dl .dw{display:none}}
+@media (max-width:560px){#thk .thk-bar:has(.thk-tab:nth-child(4)){flex-wrap:wrap}#thk .thk-bar:has(.thk-tab:nth-child(4)) .thk-tabs{order:3;flex:1 0 100%}#thk .thk-tab:nth-child(4),#thk .thk-tab:has(~.thk-tab:nth-child(4)){flex:1 1 auto;text-align:center}#thk .thk-bar:has(.thk-tab:nth-child(4)) .thk-dl{margin-left:auto}}   /* 四個以上分頁：手機分頁自成一列 */
 
 </style></head>
 <body class="is-cover" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
@@ -741,7 +743,7 @@ d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenc
 /* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "學思達講義", "title": "學思達講義《交通工具叫啥名》", "img": ["handout-1.webp?v=5cfdb536", "handout-2.webp?v=2ac79235", "handout-3.webp?v=a5420e7d", "handout-4.webp?v=c8f0f775", "handout-5.webp?v=02cd5477"], "pdf": "handout.pdf?v=48708762", "name": "詹宗龍-交通工具叫啥名-小組講義.pdf", "wide": true}], LINKS = [];
+  const DOCS = [{"tab": "學思達講義", "title": "學思達講義《交通工具叫啥名》", "img": ["handout-1.webp?v=1beb267b", "handout-2.webp?v=18fa77a4", "handout-3.webp?v=a5420e7d", "handout-4.webp?v=c8f0f775", "handout-5.webp?v=02cd5477"], "pdf": "handout.pdf?v=b64770cf", "name": "詹宗龍-交通工具叫啥名-小組講義.pdf", "wide": true}], LINKS = [];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
@@ -760,7 +762,7 @@ d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenc
     ov.querySelectorAll('.thk-tab[data-i]').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
     ttl.textContent = x.title; const pages = [].concat(x.img);   // 多頁講義逐頁往下排
     body.innerHTML = pages.map((u, k) => '<img loading="' + (k ? 'lazy' : 'eager') + '" src="' + u + '" alt="' + x.title + '（預覽' + (pages.length > 1 ? ' ' + (k + 1) + '／' + pages.length : '') + '）">').join('');
-    body.classList.toggle('multi', pages.length > 1); note.textContent = (pages.length > 1 ? '共 ' + pages.length + ' 頁，往下捲看全部・' : '') + '點預覽圖可放大／縮小・Esc 關閉'; body.classList.toggle('wide', !!x.wide); body.classList.toggle('zoom', !!x.wide); body.scrollTop = 0;
+    body.classList.toggle('thk-multi', pages.length > 1); note.textContent = (pages.length > 1 ? '共 ' + pages.length + ' 頁，往下捲看全部・' : '') + '點預覽圖可放大／縮小・Esc 關閉'; body.classList.toggle('thk-wide', !!x.wide); body.classList.toggle('thk-zoom', !!x.wide); body.scrollTop = 0;
   }
   // 預覽視窗本身就鋪滿視窗（position:fixed），不進入全螢幕（老師 2026-12-08 規定）
   function open() { ov.hidden = false; show(cur); }
@@ -793,7 +795,7 @@ d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenc
     else if (tab) show(+tab.dataset.i);
     else if (t.closest('.thk-dl')) save();
     else if (t.closest('.thk-x')) close();
-    else if (t.tagName === 'IMG') { body.classList.toggle('zoom'); if (body.classList.contains('multi')) t.scrollIntoView({ block: 'start' }); }
+    else if (t.tagName === 'IMG') { body.classList.toggle('thk-zoom'); if (body.classList.contains('thk-multi')) t.scrollIntoView({ block: 'start' }); }
   };
   ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick'].forEach(k => window.addEventListener(k, guard, true));
   window.addEventListener('keydown', e => { if (ov.hidden) return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(); } }, true);
