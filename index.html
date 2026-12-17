@@ -746,7 +746,7 @@ d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenc
 /* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "講義(小組)", "title": "學思達講義(小組)《交通工具叫啥名》", "img": ["handout-1.webp?v=8c211b85", "handout-2.webp?v=45a8676e", "handout-3.webp?v=945f692e", "handout-4.webp?v=738bb781", "handout-5.webp?v=160d82bb"], "pdf": "handout.pdf?v=41833763", "name": "詹宗龍-交通工具叫啥名-學思達講義(小組).pdf", "wide": true}], LINKS = [];
+  const DOCS = [{"tab": "講義(小組)", "title": "學思達講義(小組)《交通工具叫啥名》", "img": ["handout-1.webp?v=8c211b85", "handout-2.webp?v=45a8676e", "handout-3.webp?v=945f692e", "handout-4.webp?v=738bb781", "handout-5.webp?v=160d82bb"], "pdf": "handout.pdf?v=41833763", "name": "詹宗龍-交通工具叫啥名-學思達講義(小組).pdf", "wide": true}, {"tab": "講義(個人)", "title": "學思達講義(個人)《交通工具叫啥名》", "img": ["handout-personal-1.webp?v=744ed359", "handout-personal-2.webp?v=b172c643"], "pdf": "handout-personal.pdf?v=fd45d7f9", "name": "詹宗龍-交通工具叫啥名-學思達講義(個人).pdf", "wide": true}], LINKS = [];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
