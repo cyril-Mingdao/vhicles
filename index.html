@@ -749,7 +749,7 @@ d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenc
 /* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "講義(小組)", "title": "學思達講義(小組)《交通工具叫啥名》", "img": ["handout-1.webp?v=60497ed8", "handout-2.webp?v=67020278", "handout-3.webp?v=27c2a9d8", "handout-4.webp?v=e9a38795", "handout-5.webp?v=085da8bc"], "pdf": "handout.pdf?v=41833763", "name": "詹宗龍-交通工具叫啥名-學思達講義(小組).pdf", "wide": true, "tl": "handout-text.json?v=fb80278b"}, {"tab": "講義(個人)", "title": "學思達講義(個人)《交通工具叫啥名》", "img": ["handout-personal-1.webp?v=b78bdaea", "handout-personal-2.webp?v=889251a6"], "pdf": "handout-personal.pdf?v=fd45d7f9", "name": "詹宗龍-交通工具叫啥名-學思達講義(個人).pdf", "wide": true, "tl": "handout-personal-text.json?v=7bd8d175"}], LINKS = [];
+  const DOCS = [{"tab": "講義(小組)", "title": "學思達講義(小組)《交通工具叫啥名》", "img": ["handout-1.webp?v=60497ed8", "handout-2.webp?v=67020278", "handout-3.webp?v=27c2a9d8", "handout-4.webp?v=e9a38795", "handout-5.webp?v=085da8bc"], "pdf": "handout.pdf?v=41833763", "name": "詹宗龍-交通工具叫啥名-學思達講義(小組).pdf", "wide": true, "tl": "handout-text.json?v=fb80278b"}, {"tab": "講義(個人)", "title": "學思達講義(個人)《交通工具叫啥名》", "img": ["handout-personal-1.webp?v=7f53e73d", "handout-personal-2.webp?v=889251a6"], "pdf": "handout-personal.pdf?v=fd45d7f9", "name": "詹宗龍-交通工具叫啥名-學思達講義(個人).pdf", "wide": true, "tl": "handout-personal-text.json?v=42dfd755"}], LINKS = [];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
